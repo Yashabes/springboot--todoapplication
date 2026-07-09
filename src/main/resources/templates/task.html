@@ -1,0 +1,29 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>TODO Application</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+          crossorigin="anonymous">
+</head>
+<body>
+    <h1 class="text-center">TODO APPLICATION</h1>
+    <form class="text-center" action="/addtodo" method="post">
+        <input type="text" name="taskContent" placeholder="Write your task">
+        <button type="submit" class="btn btn-secondary">ADD TODO</button>
+    </form>
+    <ul class="text-center">
+        <li th:each="todo : ${todolist}">
+            <form th:action="@{/updatetodo/{id}(id=${todo.id})}" method="post">
+            <input type = "text" th:value="${todo.taskContent}" name="taskContent">
+            <input type = "checkbox" th:checked="${todo.completionStatus}" name="completionStatus" onchange="this.form.submit()">
+            <button type="submit" class="btn btn-success">UPDATE</button>
+            </form>
+            <a th:href ="@{/deletetodo/{id}(id=${todo.id})}" class="btn btn danger">DELETE</a>
+        </li>
+    </ul>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</html>
